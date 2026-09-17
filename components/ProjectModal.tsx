@@ -17,14 +17,15 @@ export default function ProjectModal({
 
   const tabs = project?.tabs ?? [];
   const hasTabs = tabs.length > 0;
+  const hasStory = (project?.story?.length ?? 0) > 0;
 
   // ✅ Reset state safely
   useEffect(() => {
     if (!open) return;
 
     setTab("mechanical");
-    setShowPhotos(!hasTabs); // auto gallery if no tabs
-  }, [open, project?.id, hasTabs]);
+    setShowPhotos(!hasTabs && !hasStory); // auto gallery if no tabs
+  }, [open, project?.id, hasTabs, hasStory]);
 
   // ✅ ESC + scroll lock
   useEffect(() => {
@@ -72,7 +73,7 @@ export default function ProjectModal({
         {/* Top bar */}
         <div className="cs-topbar">
 
-          {hasTabs && (
+          {hasTabs && !hasStory && (
             <>
               <div className="cs-cornerCad">
                 {project.cornerCad?.src ? (
@@ -138,9 +139,130 @@ export default function ProjectModal({
         </div>
 
         {/* Body */}
-        <div className="cs-body">
-          {hasTabs && !showPhotos ? (
-            <div className="cs-blocks">
+<div className="cs-body">
+  {hasStory ? (
+    <div className="story-wrap">
+
+      {/* HERO */}
+      <div className="story-hero">
+        <div className="story-kicker">
+          JETSON · HARDWARE SYSTEMS ENGINEERING
+        </div>
+
+        <h1 className="story-title">
+          {project.title}
+        </h1>
+
+        <p className="story-subtitle">
+          Replacing a proprietary wired HVAC communication link
+          with a transparent wireless bridge.
+        </p>
+
+        <div className="story-tags">
+          <span>STM32</span>
+          <span>RS-485</span>
+          <span>LoRa</span>
+          <span>Altium</span>
+          <span>C</span>
+          <span>Oscilloscope</span>
+        </div>
+      </div>
+
+      {/* ROADMAP */}
+      <div className="story-roadmap">
+        <div className="story-line" />
+
+        {project.story?.map((step, index) => (
+          <section
+          className={`story-step ${
+            index % 2 === 0 ? "story-left" : "story-right"
+          }`}
+          key={step.number}
+        >
+          {/* CENTER NUMBER */}
+          <div className="story-node">
+            {step.number}
+          </div>
+        
+          {/* TEXT */}
+          <div className="story-content">
+            {step.eyebrow && (
+              <div className="story-eyebrow">
+                {step.eyebrow}
+              </div>
+            )}
+        
+            <h2>{step.title}</h2>
+        
+            {step.description && (
+              <p className="story-description">
+                {step.description}
+              </p>
+            )}
+        
+            {step.stats && (
+              <div className="story-stats">
+                {step.stats.map((stat) => (
+                  <div
+                    className="story-stat"
+                    key={stat.label}
+                  >
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+        
+            {step.flow && (
+              <div className="story-flow">
+                {step.flow.map((item, i) => (
+                  <div
+                    className="story-flow-piece"
+                    key={item + i}
+                  >
+                    <span>{item}</span>
+        
+                    {i < step.flow!.length - 1 && (
+                      <span className="story-arrow">→</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+        
+            {step.bullets && (
+              <ul className="story-bullets">
+                {step.bullets.map((bullet, i) => (
+                  <li key={i}>{bullet}</li>
+                ))}
+              </ul>
+            )}
+        
+            {step.highlight && (
+              <div className="story-highlight">
+                {step.highlight}
+              </div>
+            )}
+          </div>
+        
+          {/* IMAGE — SEPARATE FROM TEXT */}
+          {step.image && (
+            <div className="story-media">
+              <img
+                className="story-image"
+                src={step.image.src}
+                alt={step.image.alt ?? step.title}
+              />
+            </div>
+          )}
+        </section>
+        ))}
+      </div>
+    </div>
+
+  ) : hasTabs && !showPhotos ? (
+    <div className="cs-blocks">
               {activeTab?.blocks?.map((b, idx) => {
   const media = b.leftMedia;
 

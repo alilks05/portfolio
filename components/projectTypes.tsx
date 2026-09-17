@@ -5,13 +5,12 @@ export type LeftMedia =
   | { type: "video"; src: string; poster?: string }
   | { type: "cad"; src: string; poster?: string; alt?: string };
 
-  export type CaseBlock = {
-    title: string;
-    bullets: string[];
-    leftMedia?: LeftMedia | null; // optional / can be null
-    leftLabel?: string;
-  };
-  
+export type CaseBlock = {
+  title: string;
+  bullets: string[];
+  leftMedia?: LeftMedia | null;
+  leftLabel?: string;
+};
 
 export type CaseTab = {
   key: "mechanical" | "hardware" | "software";
@@ -19,17 +18,44 @@ export type CaseTab = {
   blocks: CaseBlock[];
 };
 
+/* JetsonHub-style engineering story */
+export type StoryStat = {
+  label: string;
+  value: string;
+};
+
+export type StoryStep = {
+  number: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  bullets?: string[];
+
+  image?: {
+    src: string;
+    alt?: string;
+  };
+
+  stats?: StoryStat[];
+
+  highlight?: string;
+
+  // Optional architecture / process flow
+  flow?: string[];
+};
+
 export type Project = {
   id: string;
   title: string;
 
-  // legacy optional
   longDescription?: string;
 
-  // for photos view
   gallery?: { src: string; alt?: string }[];
 
-  // case study
   cornerCad?: { src: string; alt?: string };
+
   tabs?: CaseTab[];
+
+  // Optional vertical engineering roadmap
+  story?: StoryStep[];
 };

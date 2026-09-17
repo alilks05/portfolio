@@ -299,7 +299,7 @@ const vexText =
                   </li>
                 </ul>
 
-                {/* <button
+                 <button
                   type="button"
                   className="view-more-btn"
                   style={{ marginTop: 12 }}
@@ -319,7 +319,7 @@ const vexText =
                             {
                               leftMedia: {
                                 type: "image",
-                                src: "/images/jetson-rivian-1.jpeg",
+                                src: "/images/rivianjetson.png",
                                 alt: "Rivian R1T fleet storage system",
                               },
                               title: "Fleet Storage System",
@@ -332,7 +332,7 @@ const vexText =
                             {
                               leftMedia: {
                                 type: "image",
-                                src: "/images/jetson-rivian-2.jpeg",
+                                src: "/images/rivianbott.png",
                                 alt: "Rivian R1T storage system prototype",
                               },
                               title: "Prototype & Manufacturing",
@@ -345,7 +345,7 @@ const vexText =
                             {
                               leftMedia: {
                                 type: "image",
-                                src: "/images/jetson-rivian-3.jpeg",
+                                src: "/images/rivianrivian.JPG",
                                 alt: "Rivian R1T pilot installation",
                               },
                               title: "Pilot Installation & Validation",
@@ -357,43 +357,12 @@ const vexText =
                             },
                           ],
                         },
-                        {
-                          key: "hardware",
-                          label: "Hardware",
-                          blocks: [
-                            {
-                              leftMedia: {
-                                type: "image",
-                                src: "/images/jetson-lora-1.jpeg",
-                                alt: "Jetson LoRa SmartHub hardware",
-                              },
-                              title: "LoRa SmartHub",
-                              bullets: [
-                                "Designed a custom LoRa-based PCB in Altium around an STM32F446.",
-                                "Developed the schematic and PCB layout for the wireless communication system.",
-                                "Integrated the hardware with existing Jetson HVAC products.",
-                              ],
-                            },
-                            {
-                              leftMedia: {
-                                type: "image",
-                                src: "/images/jetson-lora-2.jpeg",
-                                alt: "Jetson HVAC wireless communication system",
-                              },
-                              title: "Wireless HVAC Communication",
-                              bullets: [
-                                "Developed a wireless bridge to replace the existing wired RS-485 connection between HVAC systems.",
-                                "Reverse engineered the existing communication protocol to support integration with Jetson hardware.",
-                                "Developed C firmware for the STM32-based system.",
-                              ],
-                            },
-                          ],
-                        },
+                        
                       ],
                       gallery: [
-                        { src: "/images/r1.png", alt: "Rivian R1T" },
-                        { src: "/images/r2.png", alt: "Rivian R1T storage system" },
-                        { src: "/images/r3.png", alt: "Rivian R1T pilot installation" },
+                        { src: "/images/rivianjetson.png", alt: "Rivian R1T" },
+                        { src: "/images/rivianbott.png", alt: "Rivian R1T storage system" },
+                        { src: "/images/rivianrivian.JPG", alt: "Rivian R1T pilot installation" },
                         { src: "/images/r4.PNG", alt: "Jetson LoRa SmartHub hardware" },
                         { src: "/images/r5.jpg", alt: "Jetson HVAC hardware" },
                       ],
@@ -401,7 +370,7 @@ const vexText =
                   }
                 >
                   View more
-                </button> */}
+                </button>
               </div>
             ) : (
               <div style={{ opacity: diskText }}>
@@ -587,32 +556,284 @@ const vexText =
           {/* RIGHT CALLOUTS */}
           <div style={{ transition: "opacity 200ms linear" }}>
           {jetsonHubText > 0.02 ? (
-    <div style={{ opacity: jetsonHubText }}>
-      <div
-        style={{
-          fontSize: 18,
-          fontWeight: 600,
-          marginBottom: 10,
-        }}
-      >
-        Jetson: M1/M2 Wireless Bridge
-      </div>
-
-      <ul
-        style={{
-          margin: 0,
-          paddingLeft: 18,
-          lineHeight: 1.7,
-          opacity: 0.75,
-        }}
-      >
-        <li>
-          Developed a wireless communication bridge to replace the wired
-          connection between Jetson HVAC indoor and outdoor units.
-        </li>
-      </ul>
+  <div style={{ opacity: jetsonHubText }}>
+    <div
+      style={{
+        fontSize: 18,
+        fontWeight: 600,
+        marginBottom: 10,
+      }}
+    >
+      Jetson: M1/M2 Wireless Bridge
     </div>
-  ) : vexText > 0.02 ? (
+
+    <ul
+      style={{
+        margin: 0,
+        paddingLeft: 18,
+        lineHeight: 1.7,
+        opacity: 0.75,
+      }}
+    >
+      <li>
+        Developed a wireless communication bridge to replace the wired
+        connection between Jetson HVAC indoor and outdoor units.
+      </li>
+    </ul>
+
+    <button
+      type="button"
+      className="view-more-btn"
+      style={{ marginTop: 12 }}
+      onClick={() =>
+        openModal({
+          id: "jetson-hub",
+          title: "JetsonHub: Wireless HVAC Communication Bridge",
+
+          story: [
+            {
+              number: "01",
+              eyebrow: "IDEATION",
+              title: "Identifying the Installation Bottleneck",
+              description:
+                "Analyzed installation data across ~2,000 deployed homes to identify time-intensive installation phases.",
+              bullets: [
+                "Field technician feedback identified wiring and connection setup as a major contributor to delayed installations.",
+                "Led an HVAC lab setup to reproduce installation and wiring workflows.",
+              ],
+              highlight:
+                "Opportunity: reduce installation complexity by eliminating unnecessary field wiring.",
+                image: {
+                  src: "/images/lab.jpg",
+                  alt: "Jetson HVAC lab and installation testing",
+                },
+              },
+
+            {
+              number: "02",
+              eyebrow: "CURRENT INFRASTRUCTURE",
+              title: "Can the M1/M2 Wire Be Replaced?",
+              description:
+                "The existing Jetson Hub communicates with the indoor HVAC unit while M1/M2 carries communication between the indoor and outdoor units.",
+              bullets: [
+                "XYE communication could already operate wirelessly through the indoor Jetson Hub.",
+                "The remaining question was whether the M1/M2 wired connection could also be replaced.",
+              ],
+              flow: [
+                "Outdoor Unit",
+                "M1/M2",
+                "Indoor Unit",
+                "Jetson Hub",
+              ],
+              image: {
+                src: "/images/jetsonlayout.png",
+                alt: "Jetson HVAC lab and installation testing",
+              },
+            },
+
+            {
+              number: "03",
+              eyebrow: "CHARACTERIZATION",
+              title: "Understanding an Unknown Bus",
+              description:
+                "M1/M2 was proprietary, so I characterized the physical interface and timing before designing the bridge.",
+              stats: [
+                {
+                  label: "Physical Layer",
+                  value: "RS-485",
+                },
+                {
+                  label: "Data Rate",
+                  value: "4800 baud",
+                },
+                {
+                  label: "Bit Period",
+                  value: "~208 µs",
+                },
+              ],
+              bullets: [
+                "Used an oscilloscope to inspect the live differential signal and communication timing.",
+                "Verified the baud rate using RS-485 converter taps and PuTTY.",
+                "Observed differential voltage consistent with an RS-485 physical layer.",
+              ],
+              image: {
+                src: "/images/oscilliscope.png",
+                alt: "Jetson HVAC lab and installation testing",
+              },
+            },
+
+            {
+              number: "04",
+              eyebrow: "DESIGN DECISION",
+              title: "Don't Decode It. Bridge It.",
+              description:
+                "Rather than fully reverse engineering the proprietary protocol, I designed the system to transparently forward the existing communication.",
+              flow: [
+                "M1/M2",
+                "RS-485",
+                "STM32",
+                "Wireless",
+                "STM32",
+                "RS-485",
+                "M1/M2",
+              ],
+              bullets: [
+                "Forward existing bytes without interpreting commands or registers.",
+                "Preserve the existing communication between HVAC units.",
+                "Avoid unnecessary dependence on proprietary protocol details.",
+              ],
+              highlight:
+                "Design decision: treat M1/M2 as a black box and preserve its communication transparently.",
+            },
+
+            {
+              number: "05",
+              eyebrow: "FAULT TOLERANCE",
+              title: "How Long Can Communication Be Interrupted?",
+              description:
+                "Physically disconnected and stressed the wired M1/M2 communication to understand failure behavior.",
+              stats: [
+                {
+                  label: "Observed Fault",
+                  value: "C21",
+                },
+                {
+                  label: "Fault Delay",
+                  value: "~110 s",
+                },
+              ],
+              bullets: [
+                "Monitored known D1D2 and XYE operating data for irregularities.",
+                "Observed status and operating data begin to drift when M1/M2 communication was interrupted.",
+                "Used the observed behavior to define the latency constraints for the wireless bridge.",
+              ],
+              image: {
+                src: "/images/failuremodes.png",
+                alt: "Jetson HVAC lab and installation testing",
+              },
+            },
+
+            {
+              number: "06",
+              eyebrow: "ARCHITECTURE",
+              title: "Selecting LoRa",
+              description:
+                "Compared Wi-Fi, BLE and LoRa for the low-data-rate HVAC link.",
+              bullets: [
+                "Prioritized range and building penetration.",
+                "Accepted higher wireless latency because M1/M2 operated at only 4800 baud and provided substantial fault tolerance.",
+                "Selected LoRa as the wireless link for the prototype.",
+              ],
+              highlight:
+                "LoRa provided the range and building penetration needed for communication between indoor and outdoor HVAC equipment.",
+                image: {
+                  src: "/images/LoRa.png",
+                  alt: "Jetson HVAC lab and installation testing",
+                },
+              },
+
+          
+
+            {
+              number: "07",
+              eyebrow: "VALIDATION",
+              title: "Validate One Risk at a Time",
+              description:
+                "Built the system through progressively more complete test configurations instead of immediately testing the entire wireless bridge.",
+              bullets: [
+                "Captured live M1/M2 traffic with an STM32 to validate the physical interface and receive path.",
+                "Forwarded simulated traffic between two STM32 bridges to validate TX/RX firmware and direction control.",
+                "Built a complete wired STM32 bridge and verified bidirectional forwarding.",
+                "Compared physical signals with an oscilloscope and monitored forwarded traffic using PuTTY.",
+              ],
+              highlight:
+                "Each test introduced only one major new source of uncertainty.",
+                image: {
+                  src: "/images/test.png",
+                  alt: "Jetson HVAC lab and installation testing",
+                },
+              },
+
+            {
+              number: "08",
+              eyebrow: "WIRELESS TESTING",
+              title: "Introducing LoRa",
+              description:
+                "After validating the complete wired bridge, I replaced the STM32-to-STM32 connection with LoRa.",
+              bullets: [
+                "Achieved basic wireless forwarding.",
+                "Initial testing exposed data loss and excessive transmission delay.",
+                "Used the failure to identify bottlenecks in UART servicing and LoRa transmission overhead.",
+              ],
+              image: {
+                src: "/images/wirelessBridge.png",
+                alt: "Jetson HVAC lab and installation testing",
+              },
+            },
+
+            {
+              number: "09",
+              eyebrow: "FIRMWARE ITERATION",
+              title: "Reducing Wireless Overhead",
+              description:
+                "Redesigned the receive and forwarding architecture to reduce the number of LoRa transmissions and lower data-loss risk.",
+              flow: [
+                "UART",
+                "ISR",
+                "RX Buffer",
+                "~30 ms Gap",
+                "LoRa Packet",
+              ],
+              bullets: [
+                "Moved from tight polling to interrupt-driven UART reception.",
+                "Buffered received bytes instead of transmitting every byte individually.",
+                "Used traffic gaps to group incoming data into larger LoRa packets.",
+              ],
+              highlight:
+                "Small buffering delay and RAM usage traded for fewer wireless transmissions and lower data-loss risk.",
+                image: {
+                  src: "/images/buffer.png",
+                  alt: "Jetson HVAC lab and installation testing",
+                },
+              },
+
+            {
+              number: "10",
+              eyebrow: "INTEGRATION",
+              title: "Final Prototype",
+              description:
+                "Combined the protected M1/M2 interface, STM32 firmware and LoRa communication into the complete wireless bridge architecture.",
+              flow: [
+                "IDU",
+                "M1/M2",
+                "Protected RS-485",
+                "STM32",
+                "LoRa",
+                "STM32",
+                "Protected RS-485",
+                "M1/M2",
+                "ODU",
+              ],
+              bullets: [
+                "Validated the live M1/M2 interface.",
+                "Demonstrated bidirectional wireless forwarding.",
+                "Established the firmware architecture for the bridge.",
+              ],
+              image: {
+                src: "/images/final.png",
+                alt: "Jetson HVAC lab and installation testing",
+              },
+            },
+
+            
+          ],
+        })
+      }
+    >
+      View more
+    </button>
+  </div>
+) : vexText > 0.02 ? (
     <div style={{ opacity: vexText }}>
       <div style={{ fontSize: 18, fontWeight: 600, marginBottom: 10 }}>
         VEX Robotics — Design Team Captain
