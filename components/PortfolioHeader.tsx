@@ -1,4 +1,5 @@
 "use client";
+import PlayReel from "./PlayReel";
 import { useEffect, useState } from "react";
 export default function PortfolioHeader() {
   const [hidden, setHidden] = useState(false);
@@ -29,14 +30,12 @@ export default function PortfolioHeader() {
           </a>
         ))}
       </nav>
-      <a
-        className="resume"
-        href="/Ali_Lakhani_Resume.pdf"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Resume ↗
-      </a>
+      <div className="resume">
+        <a href="/Ali_Lakhani_Resume.pdf" target="_blank" rel="noreferrer">
+          Resume ↗
+        </a>
+        <PlayReel />
+      </div>
     </header>
   );
 }

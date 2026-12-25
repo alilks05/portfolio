@@ -9,7 +9,6 @@ export type CaseBlock = {
   title: string;
   bullets: string[];
   leftMedia?: LeftMedia | null;
-  leftLabel?: string;
 };
 
 export type CaseTab = {
@@ -48,11 +47,7 @@ export type Project = {
   id: string;
   title: string;
 
-  longDescription?: string;
-
   gallery?: { src: string; alt?: string }[];
-
-  cornerCad?: { src: string; alt?: string };
 
   tabs?: CaseTab[];
 

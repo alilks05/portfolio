@@ -48,10 +48,6 @@ export const projects: Showcase[] = [
     note: "Pilot installations at Jetson’s Denver lab informed changes to fit and installation before the planned rollout.",
     id: "jetson-rivian",
     title: "Jetson: Rivian R1T Fleet Vehicles",
-    cornerCad: {
-      src: "/images/rivianjetson.png",
-      alt: "Rivian R1T fleet vehicle",
-    },
     tabs: [
       {
         key: "mechanical",
@@ -356,7 +352,6 @@ export const projects: Showcase[] = [
     note: "The mechanical design separates launch speed from aiming. The magazine and vision system remain in development.",
     id: "disk-launcher",
     title: "Vision-Guided Autonomous Disk Launcher",
-    cornerCad: { src: "/images/fullShooter.png", alt: "Full CAD" },
     tabs: [
       {
         key: "mechanical",
@@ -473,7 +468,6 @@ export const projects: Showcase[] = [
     note: "The case study follows the sensing path from the Venturi tube and PPG mounts through the circuit boards, firmware and dashboard.",
     id: "aerocardia",
     title: "Aerocardia: Heart & Lung Diagnostic Device",
-    cornerCad: { src: "/images/aerostim-prototype-2.png", alt: "Full CAD" },
     tabs: [
       {
         key: "mechanical",
@@ -608,10 +602,6 @@ export const projects: Showcase[] = [
     id: "voltcarbon",
     title:
       "Solid Ultra Battery: Graphite Extraction and Lithium Ion Battery Design",
-    cornerCad: {
-      src: "/images/airseperator.png",
-      alt: "Full CAD",
-    },
     tabs: [
       {
         key: "mechanical",

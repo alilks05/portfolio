@@ -1,7 +1,12 @@
 "use client";
 import { useRef, useEffect, useState, type ReactNode } from "react";
 import type { Showcase } from "./showcase";
+import dynamic from "next/dynamic";
 import ModelViewerClient from "./ModelViewerClient";
+
+const AssemblyViewer = dynamic(() => import("./AssemblyViewer"), {
+  ssr: false,
+});
 
 function Dialog({
   label,
@@ -350,7 +355,11 @@ export default function ProjectModal({
             ✕
           </button>
           {preview.cad ? (
-            <model-viewer src={preview.src} alt={preview.alt} camera-controls />
+            <AssemblyViewer
+              src={preview.src}
+              alt={preview.alt}
+              reduce={reduce}
+            />
           ) : (
             <img src={preview.src} alt={preview.alt} />
           )}

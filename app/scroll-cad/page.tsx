@@ -1,3 +1,4 @@
+import PlayReel from "../../components/PlayReel";
 import ScrollCue from "../../components/ScrollCue";
 import ZiplineStatus from "../../components/ZiplineStatus";
 import Image from "next/image";
@@ -47,9 +48,12 @@ export default function HomePage() {
             <a className="action primary" href="#story">
               Explore projects ↓
             </a>
-            <a className="action" href="/Ali_Lakhani_Resume.pdf" download>
-              Resume ↓
-            </a>
+            <div className="reel-actions">
+              <a className="action" href="/Ali_Lakhani_Resume.pdf" download>
+                Resume ↓
+              </a>
+              <PlayReel />
+            </div>
             <a
               className="action"
               href="https://www.linkedin.com/in/ali-lakhani-a676b7175/"

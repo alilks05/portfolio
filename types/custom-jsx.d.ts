@@ -9,6 +9,7 @@ declare module "react" {
         HTMLElement
       > & {
         src?: string;
+        ar?: boolean;
         poster?: string;
         alt?: string;
         exposure?: string | number;

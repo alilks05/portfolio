@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import ModelViewerClient from "./ModelViewerClient";
 
-const ModelViewer: any = "model-viewer";
+const ModelViewer = "model-viewer";
 
 export default function CadViewer({
   src,
@@ -24,7 +24,7 @@ export default function CadViewer({
   cameraControls?: boolean;
   rotation?: string; // e.g. "90deg 0deg 0deg"
 }) {
-  const mvRef = useRef<any>(null);
+  const mvRef = useRef<HTMLElement>(null);
 
   const cameraOrbit = useMemo(() => {
     return `${orbitDeg ?? 45}deg ${orbitPhiDeg}deg ${orbitRadius}`;

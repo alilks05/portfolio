@@ -8,7 +8,6 @@ const platform = { src: "/images/stewart-balancing.jpg", alt: "Stewart platform 
 export const ballBalancing: Project = {
   id: "ball-balancing",
   title: "Closed-Loop Ball Balancing Systems",
-  cornerCad: platform,
   gallery: [linkage, beam, pcb, platform],
   tabs: [
     {
