@@ -1,9 +1,11 @@
+import ScrollCue from "../../components/ScrollCue";
+import ZiplineStatus from "../../components/ZiplineStatus";
+import Image from "next/image";
+import HeroAssembly from "../../components/HeroAssembly";
 import ScrollStory from "../../components/ScrollStory";
 import ExperienceTimeline from "../../components/ExperienceTimeline";
 import SkillsSection from "../../components/SkillsSection";
 import ContactSection from "../../components/ContactSection";
-
-
 
 export const metadata = {
   title: "Ali Lakhani – Portfolio",
@@ -14,71 +16,62 @@ export const metadata = {
 export default function HomePage() {
   return (
     <main>
-      {/* INTRO HEADER */}
-      <section className="hero">
-        <div className="hero-left">
-          <div className="hero-pill-row">
-            <div className="pill">Mechatronics Engineering</div>
-            <div className="pill">Hardware · Software · Data</div>
+      <section id="intro">
+        <div>
+          <div className="byline">
+            <Image
+              src="/images/profile.jpeg"
+              width={52}
+              height={52}
+              alt=""
+              priority
+            />
+            Ali Lakhani
+            <ScrollCue />
           </div>
-
-          <h1 className="hero-title">
-            I'm a University of Waterloo Mechatronics Engineering student
+          <div className="eyeline">
+            Mechatronics Engineering · University of Waterloo
+          </div>
+          <h1>
+            Designing intelligent machines, from hardware to{" "}
+            <em>control systems.</em>
           </h1>
-
-          <p className="hero-subtitle">
-            Building systems at the intersection of hardware, software, and data analysis!
+          <p>
+            Hardware Test Engineering Intern at Zipline
+            <ZiplineStatus />
+            <br />
+            January–May 2027 · Previously at Jetson, Aerocardia and Solid Ultra
+            Battery.
           </p>
-
-          <div className="hero-buttons">
-  <a className="btn-main" href="#story">
-    Scroll ↓
-  </a>
-
-  <a
-  className="btn-ghost"
-  href="/Ali_Lakhani_Resume.pdf"
-  download
-  
-  
->
-  View Resume
-</a>
-
-
-  <a className="btn-ghost" href="#contact">
-    Get in touch
-  </a>
-</div>
-
+          <div className="intro-actions">
+            <a className="action primary" href="#story">
+              Explore projects ↓
+            </a>
+            <a className="action" href="/Ali_Lakhani_Resume.pdf" download>
+              Resume ↓
+            </a>
+            <a
+              className="action"
+              href="https://www.linkedin.com/in/ali-lakhani-a676b7175/"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
         </div>
-
-        <div className="hero-right">
-          <img
-            src="/images/profile.jpeg"
-            alt="Ali Lakhani"
-            className="hero-photo"
-          />
-        </div>
+        <HeroAssembly />
       </section>
-
-      {/* APPLE-STYLE SCROLL STORY */}
       <section id="story">
         <ScrollStory />
       </section>
-
-      
-
       <section id="experiences">
-      <ExperienceTimeline />
+        <ExperienceTimeline />
       </section>
       <section id="skills">
-<SkillsSection />
-</section>
-<section id="contact">
-<ContactSection />
-</section>
-
+        <SkillsSection />
+      </section>
+      <section id="contact">
+        <ContactSection />
+      </section>
     </main>
   );
 }

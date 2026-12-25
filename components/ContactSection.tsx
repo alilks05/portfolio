@@ -49,8 +49,8 @@ export default function ContactSection() {
           {/* <span style={{ color: "#4cc9f0" }}>02</span> · CONTACT */}
         </div>
 
-        {/* Main Card */}
-        <div
+        <h2 className="contact-title">Contact</h2>
+        <div className="contact-panel"
           style={{
             borderRadius: 32,
             padding: "60px",

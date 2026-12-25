@@ -1883,3 +1883,20 @@ model-viewer.cs-leftMedia {
   }
 }
 
+
+.cs-three-tabs .cs-leftMedia:not(model-viewer) {
+  max-height: 360px;
+  object-fit: contain;
+}
+
+@media (max-width: 1000px) {
+  .cs-three-tabs .cs-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cs-three-tabs .cs-cornerCad { display: none; }
+  .cs-three-tabs .cs-tabs { flex-wrap: wrap; justify-content: center; border-radius: 24px; }
+  .cs-three-tabs .cs-tab { padding: 8px 10px; }
+  .cs-three-tabs .cs-row { grid-template-columns: 1fr !important; }
+}

@@ -53,8 +53,8 @@ export default function SkillsSection() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: 40,
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 370px), 1fr))",
+            gap: 20,
           }}
         >
           {[

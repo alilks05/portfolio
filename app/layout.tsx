@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import Link from "next/link";
+import PortfolioHeader from "../components/PortfolioHeader";
+import "./portfolio.css";
 
 export const metadata: Metadata = {
   title: "Ali Lakhani – Portfolio",
@@ -17,24 +18,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <div className="page">
-          {/* Nav (shared) */}
-          <header className="nav">
-            <div className="logo">
-              <div className="logo-mark">A</div>
-              <span>Ali&nbsp;Lakhani</span>
-            </div>
-
-            <nav className="nav-links">
-              {/* Experiences section */}
-              <a href="#experiences">Experiences</a>
-              {/* Experiences section */}
-              <a href="#skills">Skills</a>
-
-              {/* Contact section */}
-              <a href="#contact">Contact</a>
-            </nav>
-          </header>
-
+          <PortfolioHeader />
           {children}
         </div>
       </body>

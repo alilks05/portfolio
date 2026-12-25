@@ -1,0 +1,769 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+  background: #05070d;
+}
+body {
+  background: #05070d;
+  color: #eef4ff;
+}
+.page {
+  max-width: 1248px;
+  padding: 0 40px 72px;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid #39bffd;
+  outline-offset: 4px;
+}
+.portfolio-header,
+.portfolio-header nav,
+.intro-actions,
+.byline,
+.tech-list,
+.project-status,
+.case-bar,
+.case-tabs,
+.work-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.portfolio-header {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  height: 72px;
+  justify-content: space-between;
+  background: #05070dd9;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #ffffff14;
+  transition: transform 0.3s;
+  font-size: 14px;
+}
+.portfolio-header.away:not(:focus-within):not(:hover) {
+  transform: translateY(-102%);
+}
+.identity {
+  font:
+    700 30px "Space Grotesk",
+    sans-serif;
+  letter-spacing: -2px;
+}
+.identity span,
+.portfolio-header a:hover,
+.work-links a,
+.project-status span + span {
+  color: #63d6ff;
+}
+.portfolio-header nav {
+  gap: clamp(12px, 3vw, 42px);
+  color: #c2cddd;
+}
+.resume {
+  font-weight: 600;
+}
+#intro,
+.project-stage {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: 3vw;
+}
+#intro {
+  min-height: calc(100svh - 72px);
+  padding: 52px 0 74px;
+}
+.byline {
+  font-weight: 600;
+  font-size: 20px;
+  margin-bottom: 32px;
+}
+.byline img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+}
+.eyeline,
+.project-status,
+.hero-assembly span {
+  font:
+    500 12px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #65d1ff;
+}
+#intro h1,
+.project-copy h2,
+.case-summary h2,
+.contact-title {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+#intro h1 {
+  font-size: clamp(44px, 4.6vw, 72px);
+  margin: 18px 0 24px;
+}
+#intro em {
+  font-style: normal;
+  color: #74d6ff;
+}
+#intro p,
+.project-copy p {
+  max-width: 51ch;
+  color: #b4c1d2;
+  line-height: 1.7;
+  font-size: 17px;
+}
+.intro-actions {
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.action {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff29;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.action:hover {
+  transform: translateY(-2px);
+  background: #ffffff14;
+}
+.action.primary {
+  color: #061321;
+  background: #74d6ff;
+  border-color: transparent;
+}
+.action.primary:hover {
+  background: #aae7ff;
+}
+.hero-assembly,
+.project-cad {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+  background: radial-gradient(ellipse, #102c48a1, transparent 70%);
+}
+.hero-assembly:before,
+.project-cad:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#77cfff14 1px, transparent 1px),
+    linear-gradient(90deg, #77cfff14 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse, black 20%, transparent 72%);
+}
+.hero-assembly model-viewer {
+  width: 100%;
+  height: clamp(350px, 38vw, 520px);
+  --poster-color: transparent;
+  --progress-bar-color: #75d6ff;
+}
+.hero-assembly button,
+.hero-assembly span {
+  font-size: 11px;
+  color: #aabcce;
+  letter-spacing: 0.06em;
+}
+.hero-assembly button {
+  float: right;
+  border-bottom: 1px solid currentColor;
+}
+#story {
+  scroll-margin-top: 0;
+}
+.project-track {
+  --stage-height: max(520px, 85svh);
+  --pin: clamp(74px, 10vh, 100px);
+  position: relative;
+  height: calc(740svh + var(--stage-height));
+}
+.jump-target {
+  position: absolute;
+  left: 0;
+  scroll-margin-top: calc(var(--pin) - 86px);
+}
+.project-stage {
+  position: sticky;
+  top: var(--pin);
+  height: var(--stage-height);
+  grid-template-columns: 0.9fr 1fr 42px;
+  gap: 24px;
+  padding-top: 38px;
+}
+.project-status {
+  position: absolute;
+  inset: 0 0 auto;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ffffff21;
+  color: #aab9cf;
+}
+.project-copy h2 {
+  font-size: clamp(32px, 3.45vw, 54px);
+  margin: 14px 0;
+}
+.project-context {
+  font-size: 14px;
+  color: #94a6be;
+  margin-bottom: 16px;
+}
+.tech-list {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 22px 0;
+}
+.tech-list span,
+.incoming {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #4cc9f012;
+  color: #94deff;
+  border: 1px solid #4cc9f037;
+  font-size: 12px;
+}
+.project-cad {
+  height: min(480px, 62svh, 42vw);
+}
+.project-rail {
+  display: grid;
+  justify-items: center;
+}
+.project-rail button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.project-rail button:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #596779;
+  transition: 0.22s;
+}
+.project-rail button[aria-current]:after,
+.project-rail button:hover:after {
+  background: #68dcff;
+  box-shadow:
+    0 0 0 5px #58bbff22,
+    0 0 16px #58bbff;
+}
+.project-rail span {
+  position: absolute;
+  right: 100%;
+  white-space: nowrap;
+  pointer-events: none;
+  background: #112238;
+  color: #e7f5ff;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+  opacity: 0;
+}
+.project-rail button:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+#experiences,
+#skills,
+#contact {
+  padding-top: 64px;
+}
+.incoming {
+  margin-left: 12px;
+  vertical-align: middle;
+}
+.work-links {
+  margin-top: 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.work-links a:hover {
+  text-decoration: underline;
+}
+.experience-card {
+  animation: appear 0.32s ease;
+}
+@keyframes appear {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+}
+.contact-title {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+html:has(.case-shell[open]) {
+  overflow: hidden;
+}
+.case-shell,
+.media-view {
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+dialog::backdrop {
+  background: rgba(1, 5, 13, 0.84);
+  backdrop-filter: blur(8px);
+}
+.case-shell .cs-card {
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  width: min(1100px, 94vw);
+  background: #f6f9fc;
+  color: #102135;
+}
+.case-bar {
+  position: sticky;
+  top: 0;
+  background: #f6f9fcf7;
+  z-index: 5;
+  padding: 14px 24px;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #d7e0eb;
+}
+.case-bar strong {
+  margin-right: auto;
+}
+.case-bar button,
+.inspect-link {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  background: #e5edf5;
+  border-radius: 24px;
+}
+.case-bar button:hover,
+.case-bar button[aria-pressed="true"],
+.inspect-link:hover {
+  background: #102135;
+  color: white;
+}
+.case-tabs {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.case-shell .cs-body {
+  padding: 24px 4% 44px;
+}
+.case-summary {
+  max-width: 760px;
+  padding: 16px 0 28px;
+}
+.case-summary .eyeline {
+  color: #08628d;
+}
+.case-summary h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  margin: 12px 0 18px;
+}
+.case-summary p {
+  color: #435569;
+  margin-top: 10px;
+}
+.case-shell .cs-row {
+  border-top: 1px solid #d7e0eb;
+  padding: 32px 0;
+}
+.case-shell .cs-bullets {
+  list-style: disc;
+  padding-left: 20px;
+}
+.case-shell .cs-bullets li {
+  margin-bottom: 8px;
+}
+.zoom-photo {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.cs-left .cs-leftMedia {
+  max-height: 380px;
+  object-fit: contain;
+  margin: auto;
+}
+.case-shell .cs-photosGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+}
+.case-shell .cs-photo {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #e7edf4;
+}
+.inspect-link {
+  margin: 10px auto;
+  display: block;
+}
+.media-view {
+  width: 100vw;
+  height: 100dvh;
+  background: #05111e;
+}
+.media-view img,
+.media-view model-viewer {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.media-view button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: white;
+  color: #102135;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  z-index: 2;
+}
+@media (max-width: 950px) {
+  .page {
+    padding-inline: 22px;
+  }
+  .case-tabs {
+    width: 100%;
+    justify-content: center;
+  }
+  .project-copy p {
+    font-size: 15px;
+  }
+  .project-stage {
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .page {
+    padding-inline: 16px;
+  }
+  .portfolio-header {
+    height: 62px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  .portfolio-header nav {
+    gap: 12px;
+  }
+  .identity {
+    font-size: 24px;
+  }
+  .resume {
+    display: none;
+  }
+  #intro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 38px 0 54px;
+  }
+  #intro h1 {
+    font-size: clamp(36px, 8vw, 50px);
+  }
+  #intro p {
+    font-size: 15px;
+  }
+  .intro-actions {
+    gap: 6px;
+    margin-top: 20px;
+  }
+  .action {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .hero-assembly model-viewer {
+    height: 32svh;
+  }
+  .project-track {
+    --pin: 66px;
+    --stage-height: calc(100svh - 72px);
+  }
+  .project-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 6px;
+    padding-top: 32px;
+  }
+  .project-cad {
+    grid-row: 1;
+    height: 100%;
+    width: 100%;
+    max-height: 42svh;
+  }
+  .project-copy {
+    grid-row: 2;
+  }
+  .project-copy h2 {
+    font-size: clamp(22px, 5.8vw, 30px);
+    margin: 6px 0;
+  }
+  .project-context,
+  .project-copy p {
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
+  .eyeline,
+  .project-status {
+    font-size: 10px;
+  }
+  .tech-list {
+    gap: 4px;
+    margin: 8px 0;
+  }
+  .tech-list span {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+  .project-rail {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .project-rail button {
+    width: 100%;
+    height: 36px;
+  }
+  .project-rail span {
+    display: none;
+  }
+  #experiences > section > div,
+  #skills > section > div {
+    padding-inline: 0 !important;
+  }
+  .experience-card,
+  .contact-panel {
+    padding: 24px !important;
+    overflow-wrap: anywhere;
+  }
+  .contact-panel {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .case-bar {
+    padding: 10px;
+    gap: 5px;
+  }
+  .case-bar button {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .case-bar strong {
+    font-size: 13px;
+  }
+  .case-tabs {
+    gap: 3px;
+  }
+  .case-tabs button {
+    padding: 6px;
+    font-size: 11px;
+  }
+  .case-shell .cs-row {
+    grid-template-columns: 1fr !important;
+  }
+  .case-shell .story-step {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 28px 0;
+    gap: 18px;
+  }
+  .case-shell .story-line {
+    display: none;
+  }
+  .case-shell .story-content {
+    padding: 0;
+    text-align: left;
+  }
+  .case-shell .story-node {
+    order: -1;
+  }
+  .case-shell .story-title {
+    font-size: 32px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-height: 650px) {
+  .project-track {
+    --stage-height: calc(100svh - 72px);
+    --pin: 64px;
+  }
+  .project-copy h2 {
+    font-size: 22px;
+    margin: 4px 0;
+  }
+  .project-copy p,
+  .project-context {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 4px 0;
+  }
+  .tech-list {
+    margin: 6px 0;
+  }
+  .tech-list span {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+  .project-rail button {
+    height: 30px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .project-stage {
+    grid-template-columns: 1fr 0.8fr 36px;
+    grid-template-rows: 1fr;
+    padding-top: 0;
+  }
+  .project-status,
+  .tech-list {
+    display: none;
+  }
+  .project-copy,
+  .project-cad {
+    grid-row: 1;
+  }
+  .project-cad {
+    grid-column: 2;
+    max-height: 65svh;
+  }
+  .project-rail {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (min-width: 951px) {
+  .case-close {
+    order: 1;
+  }
+}
+@media (max-width: 760px) {
+  .experience-card {
+    margin-top: 36px !important;
+  }
+  #experiences h2,
+  #skills h2,
+  .contact-title {
+    font-size: 36px !important;
+  }
+  #experiences h2,
+  #skills h2 + p {
+    margin-bottom: 32px !important;
+  }
+}
+#intro .incoming {
+  white-space: nowrap;
+}
+.hero-assembly model-viewer::part(default-progress-bar) {
+  display: none;
+}
+
+#intro {
+  position: relative;
+}
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: #74d6ff;
+  font:
+    500 13px/1.3 Inter,
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  animation: appear 0.25s ease-out;
+}
+.byline .scroll-cue {
+  position: absolute;
+  inset: auto 0 16px;
+  width: fit-content;
+  margin: auto;
+  padding: 8px 14px;
+  border-radius: 24px;
+  background: #4cc9f010;
+  border: 1px solid #4cc9f037;
+}
+.scroll-cue svg {
+  animation: cue-down 1.25s ease-in-out 3;
+}
+@keyframes cue-down {
+  0%,
+  100% {
+    transform: translateY(-2px);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+.scroll-cue .touch-hint {
+  display: none;
+}
+@media (pointer: coarse) {
+  .scroll-cue .wheel-hint {
+    display: none;
+  }
+  .scroll-cue .touch-hint {
+    display: inline;
+  }
+}
+@media (max-width: 760px) {
+  .byline .scroll-cue {
+    position: static;
+    margin: 0 0 0 auto;
+    padding: 5px 8px;
+  }
+  .scroll-cue {
+    font-size: 11px;
+  }
+  .project-status:has(.scroll-cue) > span:first-child {
+    display: none;
+  }
+  .byline {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 365px) {
+  .byline { font-size: 16px; gap: 6px; }
+  .byline img { width: 38px; height: 38px; }
+}
