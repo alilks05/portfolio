@@ -124,7 +124,8 @@ button {
   font-size: 17px;
 }
 .intro-actions {
-  margin-top: 32px;
+  padding-top: 52px;
+  margin-top: 18px;
   flex-wrap: wrap;
 }
 .action {
@@ -769,13 +770,23 @@ dialog::backdrop {
 }
 
 html:has(dialog[open]) { overflow: hidden; }
-.reel-actions, .portfolio-header .resume {
+.reel-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #bccddd;
+}
+.reel-actions a { padding-block: 10px; }
+.reel-actions a:hover { color: #74d6ff; }
+.portfolio-header .resume {
   display: inline-flex;
   gap: 8px;
   align-items: center;
 }
 @media(max-width:760px) {
   .portfolio-header .resume {display:none}
-  .reel-actions {gap:5px}
+  .reel-actions {margin-top: 4px}
   .intro-actions .action {padding-inline:9px}
 }

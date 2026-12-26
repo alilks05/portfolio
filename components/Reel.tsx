@@ -26,23 +26,39 @@ import { projects } from "./showcase";
 import { assemblies, assemblyMoves } from "./assemblyParts";
 import { Handoff, launcherRig, VexPickup } from "./ReelAction";
 import ReelLabels, { BeamTracking, beamMidpoint } from "./ReelLabels";
+import { HubPods, HubHome, hubSeconds } from "./ReelHub";
+import {
+  SeparatorSection,
+  sectionReveal,
+  separatorSeconds,
+} from "./ReelSeparator";
+import {
+  BreathingDemo,
+  breathSeconds,
+  breathStart,
+  breathReveal,
+  demoWidth,
+  demoHeight,
+} from "./ReelBreathing";
+import { GameDemo, gameReveal, gameSeconds } from "./ReelGame";
 import styles from "./Reel.module.css";
 
 const captions: Record<string, string> = {
   "jetson-rivian":
     "Packaging tools and storage for a Rivian R1T service fleet.",
   "jetson-hub":
-    "Bridging the wired M1/M2 connection between HVAC units over LoRa.",
+    "Each pod connects to its HVAC unit via M1/M2. The pods relay data both ways through the wall over LoRa.",
   "disk-launcher":
     "A pan-and-tilt turret aims the flywheel launcher. Vision tracking is in development.",
   aerocardia:
     "A Venturi flow tube and seven sensors for heart and lung measurements.",
-  voltcarbon: "A magnetic funnel separates iron from crushed graphite ore.",
+  voltcarbon:
+    "Neodymium magnets line the funnel and trap iron from crushed graphitic ore. Purer graphite falls through the outlet.",
   "sip-and-puff":
-    "Turning changes in breath pressure into accessible control inputs.",
+    "Players with quadriplegia can steer using breath pressure. In this Xbox example, a sip moves left and a puff moves right.",
   vex: "Pickup concept · The cyan gripper illustrates how the robot could lift and carry a mobile goal.",
 };
-const details: Record<string, { angle: number; targets: [string, string][] }> =
+const details: Record<string, { angle: number; targets?: [string, string][] }> =
   {
     "/models/beam_balancer.glb": {
       angle: 0.65,
@@ -59,13 +75,6 @@ const details: Record<string, { angle: number; targets: [string, string][] }> =
     },
     "/models/stewart_platform.glb": {
       angle: 0.24,
-      targets: [
-        ["Leg1_Servo", "The servo turns the lower arm to move its linkage."],
-        [
-          "Leg1_UpperLink",
-          "The upper link transfers motion to the tilting platform.",
-        ],
-      ],
     },
     "/models/launcher-parts.glb": {
       angle: -0.76,
@@ -82,16 +91,6 @@ const details: Record<string, { angle: number; targets: [string, string][] }> =
     },
     "/models/aerocardia-parts.glb": {
       angle: 0.65,
-      targets: [
-        [
-          "Venturi",
-          "The Venturi tube creates a pressure difference between two measurement points to estimate airflow.",
-        ],
-        [
-          "MainPCB",
-          "The main circuit board fits beneath the flow tube inside the handheld enclosure.",
-        ],
-      ],
     },
   };
 const reelAssets: Record<string, string> = {
@@ -101,13 +100,13 @@ const reelAssets: Record<string, string> = {
 const reelProjects = [
   projects[0],
   ...[
-    "disk-launcher",
+    "jetson-hub",
     "aerocardia",
     "sip-and-puff",
+    "disk-launcher",
+    "voltcarbon",
     "vex",
     "jetson-rivian",
-    "jetson-hub",
-    "voltcarbon",
   ].map((id) => projects.find((p) => p.id === id)!),
 ];
 const shots = [
@@ -128,11 +127,17 @@ const shots = [
     seconds:
       i === 0 || p.id === "disk-launcher"
         ? 17
-        : p.id === "vex"
-          ? 9
-          : reelAssets[p.id]
-            ? 15
-            : 5,
+        : p.id === "jetson-hub"
+          ? hubSeconds
+          : p.id === "voltcarbon"
+            ? separatorSeconds
+            : p.id === "vex"
+              ? 9
+              : p.id === "aerocardia"
+                ? breathSeconds
+                : p.id === "sip-and-puff"
+                  ? gameSeconds
+                  : 5,
     caption:
       i === 0
         ? "Three linked arms tilt the surface to steer the ball in two dimensions."
@@ -157,16 +162,18 @@ function sequence(index: number, time: number) {
   const explode = detail ? fade(u, 0, 1.4) * (1 - fade(u, 10.5, 11.9)) : 0;
   const phase = u < 7.6 ? 0 : 1;
   const focusTime = u - 4.8 - phase * 2.8;
-  const focus = detail
+  const focus = detail?.targets
     ? fade(focusTime, 0, 0.65) * (1 - fade(focusTime, 2.12, 2.8))
     : 0;
-  const target = detail?.targets[phase];
+  const target = detail?.targets?.[phase];
   return {
     detail,
     explode,
     focus,
     target,
-    labels: fade(u, 1.3, 1.65) * (1 - fade(u, 4.5, 4.8)),
+    labels:
+      fade(u, 1.3, 1.65) *
+      (1 - (detail?.targets ? fade(u, 4.5, 4.8) : fade(u, 10.2, 10.5))),
   };
 }
 
@@ -324,6 +331,7 @@ function Shot({
     model.highlight(anchor?.name, focus);
     invalidate();
   }, [model, animations, explode, time, invalidate, focus, anchor, reduced]);
+  const viewport = useThree((s) => s.viewport);
   const fit = Math.min(1, aspect);
   if (shot.id === "vex")
     return <VexPickup scene={scene} time={reduced ? 5.7 : time} fit={fit} />;
@@ -334,8 +342,35 @@ function Shot({
     .lerp(model.apart.center, explode)
     .negate();
   const extent = MathUtils.lerp(model.rest.extent, model.apart.extent, explode);
+  if (shot.id === "jetson-hub")
+    return (
+      <HubPods
+        root={model.root}
+        center={center}
+        extent={extent}
+        time={reduced ? 4 : time}
+      />
+    );
+  if (shot.id === "voltcarbon") {
+    const reveal = sectionReveal(reduced ? separatorSeconds : time);
+    if (reveal === 1) return null;
+    return (
+      <group
+        scale={(2.18 * fit) / extent}
+        rotation={[
+          MathUtils.lerp(0.45, Math.PI / 2, fade(time, 0, 2.55)),
+          0.75 * (1 - fade(time, 0, 2.55)),
+          0,
+        ]}
+      >
+        <group position={center}>
+          <primitive object={model.root} />
+        </group>
+      </group>
+    );
+  }
   const entrance =
-    index === 1 || shot.id === "aerocardia" ? 1 : fade(time, 0, 0.65);
+    index === 1 || shot.id === "voltcarbon" ? 1 : fade(time, 0, 0.65);
   const exit =
     firing || index === shots.length - 1
       ? 0
@@ -347,11 +382,7 @@ function Shot({
       (1 - 0.96 * exit) *
       (1 + 0.42 * closeup + 0.07 * Math.sin(t * Math.PI));
   const overview = aspect < 1 ? (index < 2 ? 0.66 : 0.79) : 0.84;
-  const magnification = ["Leg1_Servo", "WheelA", "MainPCB"].includes(
-    anchor?.name ?? "",
-  )
-    ? 3.7
-    : 2.4;
+  const magnification = anchor?.name === "WheelA" ? 3.7 : 2.4;
   const zoom =
     MathUtils.lerp(baseZoom, overview, explode) *
     (1 + (reduced ? 0 : magnification - 1) * focus);
@@ -374,7 +405,39 @@ function Shot({
   );
   view.y = MathUtils.lerp(view.y, Math.PI / 2, aim);
   view.x = MathUtils.lerp(view.x, 0, aim);
-  const scale = MathUtils.lerp((zoom * 2.55 * fit) / extent, 10.85, aim);
+  let scale = MathUtils.lerp((zoom * 2.55 * fit) / extent, 10.85, aim);
+  const position = new Vector3();
+  if (shot.id === "aerocardia" && time >= breathStart) {
+    const demo = breathReveal(time);
+    const unit = Math.min(
+      viewport.width / demoWidth,
+      viewport.height / demoHeight,
+    );
+    position
+      .set(273 - demoWidth / 2, demoHeight / 2 - 214, 0)
+      .multiplyScalar(unit * demo);
+    view.x *= 1 - demo;
+    view.y *= 1 - demo;
+    scale =
+      MathUtils.lerp(scale, (135 * unit) / extent, demo) *
+      (1 - fade(time, breathSeconds - 0.62, breathSeconds));
+  }
+  if (shot.id === "sip-and-puff") {
+    const demo = reduced ? 1 : gameReveal(time);
+    const unit = Math.min(
+      viewport.width / demoWidth,
+      viewport.height / demoHeight,
+    );
+    position
+      .set(230 - demoWidth / 2, demoHeight / 2 - 208, 0)
+      .multiplyScalar(unit * demo);
+    view.x = MathUtils.lerp(view.x, 0.16, demo);
+    view.y = MathUtils.lerp(view.y, 1.49, demo);
+    base.x *= 1 - demo;
+    scale =
+      MathUtils.lerp(scale, (160 * unit) / extent, demo) *
+      (1 - fade(time, gameSeconds - 0.62, gameSeconds));
+  }
   if (shot.id === "beam" && time >= 16.1 && !reduced)
     return (
       <Handoff
@@ -386,7 +449,7 @@ function Shot({
     );
   return (
     <>
-      <group rotation={view} scale={scale}>
+      <group rotation={view} scale={scale} position={position}>
         <group rotation={base}>
           <group position={center}>
             <primitive object={model.root} />
@@ -493,7 +556,18 @@ export default function Reel() {
         Ali Lakhani <i /> Engineering reel
       </header>
       <div className={styles.viewport}>
+        {shot.id === "jetson-hub" && !loading && failed !== index && (
+          <HubHome time={reduced ? 4 : local} reduced={reduced} />
+        )}
+        {shot.id === "voltcarbon" && !loading && failed !== index && (
+          <SeparatorSection time={reduced ? 7 : local} />
+        )}
         <Canvas
+          style={
+            shot.id === "voltcarbon"
+              ? { opacity: 1 - sectionReveal(reduced ? 7 : local) }
+              : undefined
+          }
           frameloop="demand"
           dpr={[1, 1.75]}
           camera={{ position: [0, 0, 5.3], fov: 36, near: 0.01, far: 100 }}
@@ -521,8 +595,17 @@ export default function Reel() {
             </Suspense>
           </ShotBoundary>
         </Canvas>
+        {shot.id === "sip-and-puff" && !loading && failed !== index && (
+          <GameDemo time={reduced ? 5 : local} reduced={reduced} />
+        )}
+        {shot.id === "aerocardia" &&
+          local >= breathStart &&
+          !loading &&
+          failed !== index && (
+            <BreathingDemo time={reduced ? Math.max(local, 23.2) : local} />
+          )}
         {!reduced &&
-          (shot.id === "disk-launcher" || shot.id === "aerocardia") && (
+          (shot.id === "disk-launcher" || shot.id === "voltcarbon") && (
             <div
               aria-hidden
               style={{
@@ -560,7 +643,9 @@ export default function Reel() {
             ? target?.[1]
             : !reduced && shot.id === "beam" && local >= 16.1
               ? "From one axis on the beam to two on the platform."
-              : shot.caption}
+              : shot.id === "aerocardia" && local >= breathStart
+                ? "The Venturi pressure difference tracks airflow. The phone shows simulated sensor readings and example results."
+                : shot.caption}
         </p>
       </div>
       <footer>

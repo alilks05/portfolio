@@ -45,17 +45,16 @@ export default function HomePage() {
             Battery.
           </p>
           <div className="intro-actions">
-            <a className="action primary" href="#story">
+            <PlayReel featured />
+            <a className="action" href="#story">
               Explore projects ↓
             </a>
-            <div className="reel-actions">
-              <a className="action" href="/Ali_Lakhani_Resume.pdf" download>
-                Resume ↓
-              </a>
-              <PlayReel />
-            </div>
+          </div>
+          <div className="reel-actions">
+            <a href="/Ali_Lakhani_Resume.pdf" download>
+              Resume ↓
+            </a>
             <a
-              className="action"
               href="https://www.linkedin.com/in/ali-lakhani-a676b7175/"
             >
               LinkedIn ↗

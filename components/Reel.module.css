@@ -1,20 +1,110 @@
-.launch {
-  display: inline-grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  border: 1px solid #73d6ff65;
-  color: #7edaff;
-  background: #12304877;
+.launch,
+.featured {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 650;
+  white-space: nowrap;
   transition:
+    transform 0.2s,
     box-shadow 0.2s,
-    transform 0.2s;
+    background 0.2s;
+}
+.launch {
+  margin-left: 10px;
+  padding: 9px 14px;
+  gap: 7px;
+  font-size: 13px;
+  color: #8de2ff;
+  background: #11314a;
+  border: 1px solid #73d6ff65;
+}
+.featured {
+  position: relative;
+  min-height: 54px;
+  gap: 11px;
+  padding: 10px 20px 10px 13px;
+  color: #05182a;
+  background: linear-gradient(110deg, #a1f1ff, #61caff);
+  box-shadow: 0 5px 28px #39bffd33;
+  font-size: 16px;
+}
+.prompt {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #ffca69;
+  font:
+    700 clamp(15px, 1.4vw, 18px)/1 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+.prompt svg {
+  width: 20%;
+  max-width: 55px;
+  flex-shrink: 1;
+  min-width: 0;
+}
+.prompt svg:last-child {
+  transform: scaleX(-1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prompt {
+    animation: pointToReel 1s ease-in-out 4;
+  }
+}
+@keyframes pointToReel {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.featured > svg {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  background: #05182a;
+  color: #80dfff;
+  border-radius: 50%;
+}
+.featured span {
+  border-left: 1px solid #05182a42;
+  padding-left: 11px;
+  font:
+    600 13px ui-monospace,
+    monospace;
 }
 .launch:hover,
-.launch:focus-visible {
-  box-shadow: 0 0 20px #43cdff55;
-  transform: scale(1.08);
+.featured:hover,
+.featured:focus-visible {
+  box-shadow: 0 4px 30px #43cdff55;
+  transform: translateY(-2px);
+}
+@media (max-width: 960px) {
+  .featured {
+    font-size: 14px;
+    gap: 8px;
+    padding-right: 14px;
+  }
+}
+@media (max-width: 430px) {
+  .featured {
+    width: 100%;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured,
+  .launch {
+    transition: none;
+    transform: none !important;
+  }
 }
 .screen {
   position: fixed;
